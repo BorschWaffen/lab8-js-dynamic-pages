@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Створення або редагування позиції каталогу фільмів та серіалів.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Редагування позиції — Каталог фільмів та серіалів</title>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header page-shell__header" id="top">
+      <p class="site-header__brand">Каталог фільмів та серіалів</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" action="index.html" method="get" role="search">
+        <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+        <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+        <button class="button button--primary" type="submit">Знайти</button>
+      </form>
+    </header>
+
+    <main class="page-main page-shell__main" id="main-content">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="index.html">Каталог</a></li>
+          <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Редагування позиції</li>
+        </ol>
+      </nav>
+
+      <h1>Створення та редагування позиції</h1>
+
+      <section class="content-section" aria-labelledby="edit-form-heading">
+        <h2 id="edit-form-heading">Параметри позиції моделі</h2>
+
+        <form class="form-grid" action="admin.html" method="get">
+          <fieldset class="form__fieldset form__fieldset--full">
+            <legend class="form__legend">Основні дані</legend>
+            <div class="form-grid">
+              <div class="form__row">
+                <label class="form__label" for="item-id">Ідентифікатор (<code>id</code>)</label>
+                <input class="form__field" id="item-id" name="id" type="text" required placeholder="Наприклад: m9">
+                <p class="form__hint">Унікальний ідентифікатор позиції для картки та параметра <code>?id=</code>.</p>
+              </div>
+
+              <div class="form__row">
+                <label class="form__label" for="item-title">Назва (<code>title</code>)</label>
+                <input class="form__field" id="item-title" name="title" type="text" required placeholder="Назва фільму або серіалу">
+                <p class="form__hint">Повна назва стрічки, що виводиться в картці та заголовку деталей.</p>
+              </div>
+
+              <div class="form__row">
+                <label class="form__label" for="item-category">Категорія (<code>category</code>)</label>
+                <select class="form__field" id="item-category" name="category">
+                  <option value="Наукова фантастика">Наукова фантастика</option>
+                  <option value="Драма">Драма</option>
+                  <option value="Трилер">Трилер</option>
+                  <option value="Комедія">Комедія</option>
+                </select>
+                <p class="form__hint">Оберіть жанрову категорію стрічки.</p>
+              </div>
+
+              <div class="form__row">
+                <label class="form__label" for="item-added-at">Дата додавання (<code>addedAt</code>)</label>
+                <input class="form__field" id="item-added-at" name="addedAt" type="date" value="2026-12-12">
+                <p class="form__hint">Формат дати РРРР-ММ-ДД для форматування через <code>Intl.DateTimeFormat</code>.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__fieldset form__fieldset--full">
+            <legend class="form__legend">Числові показники та доступність</legend>
+            <div class="form-grid">
+              <div class="form__row">
+                <label class="form__label" for="item-price">Вартість, грн (<code>price</code>)</label>
+                <input class="form__field" id="item-price" name="price" type="number" min="0" step="1" value="150" required>
+                <p class="form__hint">Числове значення у гривнях для форматування через <code>Intl.NumberFormat</code>.</p>
+              </div>
+
+              <div class="form__row">
+                <label class="form__label" for="item-duration">Тривалість, хв (<code>durationMinutes</code>)</label>
+                <input class="form__field" id="item-duration" name="durationMinutes" type="number" min="1" step="1" value="120" required>
+                <p class="form__hint">Загальна тривалість перегляду у хвилинах.</p>
+              </div>
+
+              <div class="form__row form__row--full">
+                <span class="form__label">Наявність / доступність (<code>inStock</code>)</span>
+                <div class="form__choices">
+                  <label class="form__choice-label">
+                    <input class="form__choice" type="radio" name="inStock" value="true" checked>
+                    Доступно
+                  </label>
+                  <label class="form__choice-label">
+                    <input class="form__choice" type="radio" name="inStock" value="false">
+                    Недоступно
+                  </label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__fieldset form__fieldset--full">
+            <legend class="form__legend">Зображення та описи</legend>
+            <div class="form-grid">
+              <div class="form__row">
+                <label class="form__label" for="item-image">Шлях до постера (<code>image</code>)</label>
+                <input class="form__field" id="item-image" name="image" type="text" value="images/dune2.jpg" required>
+                <p class="form__hint">Відносний шлях до зображення в каталозі <code>images/</code>.</p>
+              </div>
+
+              <div class="form__row">
+                <label class="form__label" for="item-image-alt">Альтернативний текст (<code>imageAlt</code>)</label>
+                <input class="form__field" id="item-image-alt" name="imageAlt" type="text" required placeholder="Опис вмісту постера">
+                <p class="form__hint">Описує саме візуальний зміст зображення.</p>
+              </div>
+
+              <div class="form__row form__row--full">
+                <label class="form__label" for="item-summary">Короткий опис (<code>summary</code>)</label>
+                <input class="form__field form__field--wide" id="item-summary" name="summary" type="text" required placeholder="Короткий опис для картки">
+              </div>
+
+              <div class="form__row form__row--full">
+                <label class="form__label" for="item-description">Повний опис (<code>description</code>)</label>
+                <textarea class="form__field form__field--wide" id="item-description" name="description" rows="4" required placeholder="Детальний опис фільму або серіалу"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form__actions form__actions--full">
+            <button class="button button--primary" type="submit">Зберегти позицію</button>
+            <a class="button button--secondary" href="admin.html">Скасувати та повернутися</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell__footer" id="footer">
+      <p class="site-footer__item">Контакти: <a href="mailto:student@example.com">student@example.com</a></p>
+      <p class="site-footer__item"><a href="admin.html">Адміністрування</a></p>
+      <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+      <p class="site-footer__item"><a href="#top">Догори</a></p>
+    </footer>
+  </div>
+</body>
+</html>

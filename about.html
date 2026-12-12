@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Про проєкт «Каталог фільмів та серіалів»: призначення, модель даних, динамічний рендер та контакти.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Про проєкт — Каталог фільмів та серіалів</title>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header page-shell__header" id="top">
+      <p class="site-header__brand">Каталог фільмів та серіалів</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" action="index.html" method="get" role="search">
+        <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+        <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+        <button class="button button--primary" type="submit">Знайти</button>
+      </form>
+    </header>
+
+    <main class="page-main page-shell__main" id="main-content">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="index.html">Каталог</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Про проєкт</li>
+        </ol>
+      </nav>
+
+      <h1>Про проєкт</h1>
+
+      <nav class="toc" aria-label="Зміст сторінки">
+        <p class="toc__title">На цій сторінці:</p>
+        <ul class="toc__list">
+          <li><a href="#overview">Призначення каталогу</a></li>
+          <li><a href="#architecture">Архітектура та можливості</a></li>
+          <li><a href="#faq">Часті запитання</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <section class="content-section" id="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Призначення каталогу</h2>
+        <p>Вебпроєкт «Каталог фільмів та серіалів» створено для перегляду добірки стрічок, ознайомлення з їхніми характеристиками, вартістю, тривалістю та розкладом сезонів або релізів.</p>
+        <p>Каталог на головній сторінці формується динамічно з даних за допомогою шаблону <code>&lt;template&gt;</code> та ES-модулів JavaScript, а сторінка деталей відкривається за параметром <code>id</code> в адресному рядку.</p>
+      </section>
+
+      <section class="content-section" id="architecture" aria-labelledby="architecture-heading">
+        <h2 id="architecture-heading">Архітектура та можливості</h2>
+        <ul class="feature-list">
+          <li class="feature-list__item"><strong>Безпечний рендер із даних:</strong> картки та сторінка деталей наповнюються через <code>textContent</code>, властивості та атрибути без використання <code>innerHTML</code>.</li>
+          <li class="feature-list__item"><strong>Інтернаціоналізація <code>Intl</code>:</strong> ціни, дати, числа та форми слів у лічильнику вибраних позицій форматуються з урахуванням локалі <code>uk-UA</code>.</li>
+          <li class="feature-list__item"><strong>Делегування подій і доступність:</strong> дії «У вибране» та «Показати опис» обробляються одним слухачем на списку каталогу з оновленням ARIA-атрибутів і живої області <code>aria-live="polite"</code>.</li>
+        </ul>
+      </section>
+
+      <section class="content-section" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Часті запитання</h2>
+
+        <details class="faq-item">
+          <summary class="faq-item__summary">Як переглянути повну інформацію про фільм або серіал?</summary>
+          <p class="faq-item__text">Натисніть на назву стрічки або посилання «Детальніше» у картці каталогу — відкриється сторінка <code>details.html?id=...</code> із характеристиками та таблицею сезонів/релізів.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__summary">Що станеться, якщо відкрити сторінку деталей без параметра id або з неіснуючим id?</summary>
+          <p class="faq-item__text">Сторінка коректно обробить відсутній або невідомий ідентифікатор і виведе стан «Позицію не знайдено» з посиланням для повернення до каталогу.</p>
+        </details>
+      </section>
+
+      <section class="content-section" id="contacts" aria-labelledby="contacts-heading">
+        <h2 id="contacts-heading">Контакти</h2>
+        <address class="contact-card">
+          <p>Автор проєкту: Трапезніков Максим Валерійович (група КН-43, СумДУ)</p>
+          <p>Електронна пошта: <a href="mailto:student@example.com">student@example.com</a></p>
+        </address>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell__footer" id="footer">
+      <p class="site-footer__item">Контакти: <a href="mailto:student@example.com">student@example.com</a></p>
+      <p class="site-footer__item"><a href="admin.html">Адміністрування</a></p>
+      <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+      <p class="site-footer__item"><a href="#top">Догори</a></p>
+    </footer>
+  </div>
+</body>
+</html>
